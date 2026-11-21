@@ -27,13 +27,31 @@ export const TRADITIONS: Tradition[] = [
     icon: 'temple-hindu',
   },
   {
-    id: 'south_indian',
-    label: { en: 'South Indian', te: 'దక్షిణ భారత' },
+    id: 'telugu',
+    label: { en: 'Telugu (Andhra / Telangana)', te: 'తెలుగు (ఆంధ్ర / తెలంగాణ)' },
     description: {
-      en: 'Encompasses Tamil, Telugu, Kannada, and Malayali ritual protocols.',
-      te: 'తమిళ, తెలుగు, కన్నడ మరియు మలయాళీ పూజా సంప్రదాయాలను కలిగి ఉంటుంది.',
+      en: 'Vratha kalpam style: Pasupu Ganapati first, patri puja, vratha katha with akshatalu, undrallu & kudumulu.',
+      te: 'వ్రత కల్ప విధానం: ముందుగా పసుపు గణపతి, పత్రి పూజ, అక్షతలతో వ్రత కథ, ఉండ్రాళ్ళు & కుడుములు.',
     },
     icon: 'local-florist',
+  },
+  {
+    id: 'tamil',
+    label: { en: 'Tamil', te: 'తమిళ' },
+    description: {
+      en: 'Agamic South Indian protocols — kozhukattai naivedyam, Tamil stotras and kolam.',
+      te: 'ఆగమ దక్షిణ భారత పద్ధతి — కొళుకట్టై నైవేద్యం, తమిళ స్తోత్రాలు, ముగ్గు.',
+    },
+    icon: 'spa',
+  },
+  {
+    id: 'kannada',
+    label: { en: 'Kannada', te: 'కన్నడ' },
+    description: {
+      en: 'Karnataka practice — Gauri-Ganesha together, kadubu naivedyam.',
+      te: 'కర్ణాటక ఆచారం — గౌరీ-గణేశ పూజ కలిసి, కడుబు నైవేద్యం.',
+    },
+    icon: 'eco',
   },
   {
     id: 'bengali',
@@ -57,23 +75,29 @@ export const TRADITIONS: Tradition[] = [
 
 const LANGUAGE_KEY = 'vedic-vidhi.language';
 const TRADITION_KEY = 'vedic-vidhi.tradition';
+const CITY_KEY = 'vedic-vidhi.city';
 
 type PrefsContextValue = {
   languageCode: string;
   traditionId: string;
   setLanguageCode: (code: string) => void;
   setTraditionId: (id: string) => void;
+  /** Panchangam location — see @/lib/panchangam/cities */
+  cityId: string;
+  setCityId: (id: string) => void;
 };
 
 const PrefsContext = createContext<PrefsContextValue | null>(null);
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [languageCode, setLanguageCodeState] = useState('en');
-  const [traditionId, setTraditionIdState] = useState('north_indian');
+  const [traditionId, setTraditionIdState] = useState('telugu');
+  const [cityId, setCityIdState] = useState('hyderabad');
 
   useEffect(() => {
     AsyncStorage.getItem(LANGUAGE_KEY).then((v) => v && setLanguageCodeState(v));
     AsyncStorage.getItem(TRADITION_KEY).then((v) => v && setTraditionIdState(v));
+    AsyncStorage.getItem(CITY_KEY).then((v) => v && setCityIdState(v));
   }, []);
 
   const setLanguageCode = (code: string) => {
@@ -85,9 +109,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(TRADITION_KEY, id);
   };
 
+  const setCityId = (id: string) => {
+    setCityIdState(id);
+    AsyncStorage.setItem(CITY_KEY, id);
+  };
+
   const value = useMemo(
-    () => ({ languageCode, traditionId, setLanguageCode, setTraditionId }),
-    [languageCode, traditionId],
+    () => ({ languageCode, traditionId, setLanguageCode, setTraditionId, cityId, setCityId }),
+    [languageCode, traditionId, cityId],
   );
 
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;

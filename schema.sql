@@ -116,3 +116,33 @@ create policy "Users manage their own checklist state"
 -- user's session, so no further setup is required beyond the .env values
 -- above.
 -- ---------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- 4. orders — pooja items store (mobile/src/lib/store-context.tsx)
+-- Cash on delivery for now; payment gateway fields come with Razorpay.
+-- ---------------------------------------------------------------------------
+create table if not exists public.orders (
+  id text primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  lines jsonb not null,
+  subtotal integer not null,
+  delivery_fee integer not null default 0,
+  total integer not null,
+  address jsonb not null,
+  delivery_date date not null,
+  payment_method text not null default 'cod',
+  status text not null default 'placed' check (status in ('placed', 'confirmed', 'out_for_delivery', 'delivered', 'cancelled')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.orders enable row level security;
+
+drop policy if exists "Users read their own orders" on public.orders;
+create policy "Users read their own orders"
+  on public.orders for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users place their own orders" on public.orders;
+create policy "Users place their own orders"
+  on public.orders for insert
+  with check (auth.uid() = user_id and status = 'placed');

@@ -52,3 +52,20 @@ export async function speak(text: string, languageCode?: string) {
 export function stop() {
   Tts.stop();
 }
+
+/** Speech rate: 0.5 = default speed on Android (react-native-tts scale). */
+export async function setRate(rate: number) {
+  await initOnce();
+  try {
+    await Tts.setDefaultRate(rate);
+  } catch (err) {
+    console.warn('[tts] setDefaultRate failed:', err);
+  }
+}
+
+/** Subscribe to "finished speaking" — used by Pujari mode to auto-advance. */
+export function onFinish(handler: () => void) {
+  const h = () => handler();
+  Tts.addEventListener('tts-finish', h);
+  return () => Tts.removeEventListener('tts-finish', h);
+}
