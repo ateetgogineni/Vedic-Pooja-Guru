@@ -10,7 +10,7 @@ import { Radius, Spacing } from '@/constants/theme';
 import { RASHIS } from '@/data/astrology';
 import { useTranslation } from '@/lib/i18n';
 import { useAstrologyProfile } from '@/lib/astrology-context';
-import { NAKSHATRAS } from '@/lib/panchangam-sample';
+import { NAKSHATRA_NAMES } from '@/lib/panchangam/names';
 import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation } from '@/navigation/hooks';
 
@@ -71,7 +71,7 @@ export function AstrologyProfileScreen() {
           {t('astrology.star')}
         </AppText>
         <View style={styles.chipWrap}>
-          {NAKSHATRAS.map((n) => (
+          {NAKSHATRA_NAMES.map((n) => n.en).map((n) => (
             <Chip key={n} label={n} selected={nakshatra === n} onPress={() => setNakshatra(n)} />
           ))}
         </View>

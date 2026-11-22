@@ -61,8 +61,10 @@ Section 6): **Ganesh Pooja → Headcount Planning → Item Checklist**.
 - **Voice input** (the mic button in chat) is a placeholder. Voice
   **output** (TTS reading out each ritual step) is real, via
   `react-native-tts`.
-- **Muhurat/Panchangam data** is sample data, not a real astronomical
-  calculation.
+- **Panchangam** is now a real, on-device astronomical calculation for any
+  city (Drik ganita, Lahiri ayanamsa — see `src/lib/panchangam/engine.ts`),
+  not sample data. **Muhurat** (the suggested start time for a specific
+  pooja, on `MuhuratScreen.tsx`) is still sample data.
 - **Google sign-in** button is present for design fidelity but not wired up.
 - **Fonts**: no Noto Sans/Serif `.ttf` files are bundled (see "Adding the
   real Noto fonts" below) — headings currently render in each platform's

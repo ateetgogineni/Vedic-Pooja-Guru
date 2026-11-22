@@ -5,36 +5,20 @@ import { Icon } from '@/components/ui/icon';
 import { Type } from '@/constants/theme';
 import { useTranslation } from '@/lib/i18n';
 import { useAppTheme } from '@/lib/theme-context';
-import type { AppNavigation } from '@/navigation/hooks';
 import type { TabParamList } from '@/navigation/types';
-import { FestivalsScreen } from '@/screens/FestivalsScreen';
+import { DhyanaScreen } from '@/screens/DhyanaScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { LibraryScreen } from '@/screens/LibraryScreen';
 import { PanchangamScreen } from '@/screens/PanchangamScreen';
+import { StoreScreen } from '@/screens/StoreScreen';
 
 const Tab = createBottomTabNavigator<TabParamList>();
-
-// Never actually shown — the Assistant tab's tabPress is intercepted below
-// to push the Chat screen instead of switching tabs (see the AI/center-FAB
-// tab-button pattern).
-function EmptyScreen() {
-  return null;
-}
 
 function TabIcon({ name, color, focused }: { name: string; color: ColorValue; focused: boolean }) {
   const { colors } = useAppTheme();
   return (
     <View style={[styles.iconWrap, focused && { backgroundColor: colors.primaryContainer }]}>
       <Icon name={name} color={(focused ? colors.onPrimary : color) as string} size={22} />
-    </View>
-  );
-}
-
-function CenterTabIcon() {
-  const { colors } = useAppTheme();
-  return (
-    <View style={[styles.centerIconWrap, { backgroundColor: colors.primaryContainer, borderColor: colors.background }]}>
-      <Icon name="auto-awesome" color={colors.onPrimary} size={26} />
     </View>
   );
 }
@@ -61,28 +45,6 @@ export function TabNavigator() {
         options={{ title: t('tabs.home'), tabBarIcon: ({ color, focused }) => <TabIcon name="home" color={color} focused={focused} /> }}
       />
       <Tab.Screen
-        name="Library"
-        component={LibraryScreen}
-        options={{
-          title: t('tabs.library'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="menu-book" color={color} focused={focused} />,
-        }}
-      />
-      <Tab.Screen
-        name="Assistant"
-        component={EmptyScreen}
-        options={{
-          tabBarLabel: () => null,
-          tabBarIcon: () => <CenterTabIcon />,
-        }}
-        listeners={({ navigation }) => ({
-          tabPress: (e) => {
-            e.preventDefault();
-            (navigation as unknown as AppNavigation).navigate('Chat', {});
-          },
-        })}
-      />
-      <Tab.Screen
         name="Panchangam"
         component={PanchangamScreen}
         options={{
@@ -91,11 +53,27 @@ export function TabNavigator() {
         }}
       />
       <Tab.Screen
-        name="Festivals"
-        component={FestivalsScreen}
+        name="Library"
+        component={LibraryScreen}
         options={{
-          title: t('tabs.festivals'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="festival" color={color} focused={focused} />,
+          title: t('tabs.library'),
+          tabBarIcon: ({ color, focused }) => <TabIcon name="menu-book" color={color} focused={focused} />,
+        }}
+      />
+      <Tab.Screen
+        name="Dhyana"
+        component={DhyanaScreen}
+        options={{
+          title: t('tabs.dhyana'),
+          tabBarIcon: ({ color, focused }) => <TabIcon name="self-improvement" color={color} focused={focused} />,
+        }}
+      />
+      <Tab.Screen
+        name="Store"
+        component={StoreScreen}
+        options={{
+          title: t('tabs.store'),
+          tabBarIcon: ({ color, focused }) => <TabIcon name="storefront" color={color} focused={focused} />,
         }}
       />
     </Tab.Navigator>
@@ -115,14 +93,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 999,
-  },
-  centerIconWrap: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 4,
-    marginTop: -24,
   },
 });

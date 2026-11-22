@@ -52,6 +52,7 @@ export function DhyanaProvider({ children }: { children: ReactNode }) {
     setTrack(null);
     setStopAt(null);
     clearTimer();
+    currentId.current = null;
   }, []);
 
   const setSleepMinutes = useCallback((min: number | null) => {

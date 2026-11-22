@@ -14,7 +14,6 @@ export type RootStackParamList = {
   Help: undefined;
   Profile: undefined;
   AstrologyProfile: undefined;
-  FestivalDetail: { id: string };
   Reader: { id: string; mode?: 'read' | 'listen' };
   DhyanaPlayer: { id: string };
   Product: { id: string };
@@ -25,9 +24,7 @@ export type RootStackParamList = {
 export type TabParamList = {
   Home: undefined;
   Library: undefined;
-  Assistant: undefined;
   Panchangam: { date?: string; view?: 'day' | 'month' | 'festivals' } | undefined;
-  Festivals: undefined;
   Dhyana: undefined;
   Store: undefined;
 };

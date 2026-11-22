@@ -86,6 +86,7 @@ const STRINGS = {
   },
   'home.todaysPanchangam': { en: 'TODAY’S PANCHANGAM', te: 'నేటి పంచాంగం' },
   'home.auspiciousMuhurat': { en: 'Auspicious Muhurat', te: 'శుభ ముహూర్తం' },
+  'home.rahuKalam': { en: 'Rahu Kalam', te: 'రాహు కాలం' },
   'home.durmuhurat': { en: 'Durmuhurtam', te: 'దుర్ముహూర్తం' },
   'home.durmuhuratHint': { en: 'Avoid starting new tasks', te: 'కొత్త పనులు ప్రారంభించవద్దు' },
   'home.startDailyPuja': { en: 'Start Daily Puja', te: 'నిత్య పూజ ప్రారంభించండి' },
@@ -156,6 +157,7 @@ const STRINGS = {
     te: '{headcount} మంది పాల్గొనేవారి కోసం. {total}లో {checked} సేకరించారు.',
   },
   'checklist.startPooja': { en: 'Start Pooja', te: 'పూజ ప్రారంభించండి' },
+  'checklist.orderItems': { en: 'Order these items', te: 'ఈ వస్తువులను ఆర్డర్ చేయండి' },
 
   'muhurat.title': { en: 'Best time for this pooja', te: 'ఈ పూజకు ఉత్తమ సమయం' },
   'muhurat.subtitle': {
@@ -319,9 +321,10 @@ const STRINGS = {
   'panchangam.sat': { en: 'Sa', te: 'శని' },
 
   'tabs.home': { en: 'Home', te: 'హోమ్' },
-  'tabs.library': { en: 'Library', te: 'గ్రంథాలయం' },
+  'tabs.library': { en: 'Poojas', te: 'పూజలు' },
   'tabs.panchangam': { en: 'Panchangam', te: 'పంచాంగం' },
-  'tabs.festivals': { en: 'Festivals', te: 'పండుగలు' },
+  'tabs.dhyana': { en: 'Dhyana', te: 'ధ్యానం' },
+  'tabs.store': { en: 'Store', te: 'స్టోర్' },
 } as const satisfies Record<string, Localized>;
 
 export type StringKey = keyof typeof STRINGS;

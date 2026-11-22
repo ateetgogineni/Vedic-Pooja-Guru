@@ -5,9 +5,10 @@ import { TabNavigator } from '@/navigation/TabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { AstrologyProfileScreen } from '@/screens/AstrologyProfileScreen';
 import { AuthScreen } from '@/screens/AuthScreen';
+import { BookReaderScreen } from '@/screens/BookReaderScreen';
 import { ChatScreen } from '@/screens/ChatScreen';
 import { ChecklistScreen } from '@/screens/ChecklistScreen';
-import { FestivalDetailScreen } from '@/screens/FestivalDetailScreen';
+import { DhyanaPlayerScreen } from '@/screens/DhyanaPlayerScreen';
 import { HeadcountScreen } from '@/screens/HeadcountScreen';
 import { HelpScreen } from '@/screens/HelpScreen';
 import { LanguageScreen } from '@/screens/LanguageScreen';
@@ -16,6 +17,7 @@ import { OnboardingScreen } from '@/screens/OnboardingScreen';
 import { PoojaDetailScreen } from '@/screens/PoojaDetailScreen';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { SplashScreen } from '@/screens/SplashScreen';
+import { CartScreen, OrdersScreen, ProductScreen } from '@/screens/StoreFlowScreens';
 import { TraditionScreen } from '@/screens/TraditionScreen';
 import { WalkthroughScreen } from '@/screens/WalkthroughScreen';
 
@@ -47,7 +49,11 @@ export function RootNavigator() {
       <Stack.Screen name="Help" component={HelpScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="AstrologyProfile" component={AstrologyProfileScreen} />
-      <Stack.Screen name="FestivalDetail" component={FestivalDetailScreen} />
+      <Stack.Screen name="Reader" component={BookReaderScreen} />
+      <Stack.Screen name="DhyanaPlayer" component={DhyanaPlayerScreen} options={{ presentation: 'modal' }} />
+      <Stack.Screen name="Product" component={ProductScreen} />
+      <Stack.Screen name="Cart" component={CartScreen} />
+      <Stack.Screen name="Orders" component={OrdersScreen} />
     </Stack.Navigator>
   );
 }

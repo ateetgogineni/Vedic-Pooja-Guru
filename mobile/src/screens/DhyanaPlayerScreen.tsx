@@ -71,6 +71,13 @@ export function DhyanaPlayerScreen() {
     const h = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(h);
   }, [d.stopAt]);
+
+  // Which chip is selected — kept locally since `stopAt` is an absolute
+  // timestamp, not the minute value the user picked.
+  const [sleepMin, setSleepMin] = useState<number | null>(null);
+  useEffect(() => {
+    if (!d.stopAt) setSleepMin(null);
+  }, [d.stopAt]);
   const remaining = d.stopAt ? Math.max(0, d.stopAt - Date.now()) : 0;
   const mm = Math.floor(remaining / 60000);
   const ss = Math.floor((remaining % 60000) / 1000);
@@ -148,9 +155,16 @@ export function DhyanaPlayerScreen() {
           </View>
           <View style={styles.chips}>
             {SLEEP.map((m) => {
-              const active = m === null ? !d.stopAt : false;
+              const active = sleepMin === m;
               return (
-                <Pressable key={String(m)} onPress={() => d.setSleepMinutes(m)} style={[styles.chip, active && { backgroundColor: '#ffffff22' }]}>
+                <Pressable
+                  key={String(m)}
+                  onPress={() => {
+                    d.setSleepMinutes(m);
+                    setSleepMin(m);
+                  }}
+                  style={[styles.chip, active && { backgroundColor: '#ffffff22' }]}
+                >
                   <AppText variant="labelSm" style={{ color: '#fff' }}>
                     {m === null ? l(T.off) : `${m} min`}
                   </AppText>
