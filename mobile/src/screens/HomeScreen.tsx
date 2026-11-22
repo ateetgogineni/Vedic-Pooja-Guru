@@ -11,10 +11,9 @@ import { localize, poojas } from '@/data/poojas';
 import { useAstrologyProfile } from '@/lib/astrology-context';
 import { useAuth } from '@/lib/auth-context';
 import { useTranslation, type Localized } from '@/lib/i18n';
-import { festivalsForYear } from '@/lib/panchangam/festivals';
 import { fmtPeriod } from '@/lib/panchangam/format';
-import { NAKSHATRA_NAMES, PAKSHA_NAMES, WEEKDAY_NAMES, tithiName } from '@/lib/panchangam/names';
-import { useDayPanchangam, useToday } from '@/lib/panchangam/use-panchangam';
+import { NAKSHATRA_NAMES, PAKSHA_NAMES, tithiName } from '@/lib/panchangam/names';
+import { useDayPanchangam, useToday, useYearFestivals } from '@/lib/panchangam/use-panchangam';
 import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation } from '@/navigation/hooks';
 
@@ -34,14 +33,16 @@ export function HomeScreen() {
   const name = isGuest ? t('home.guestLabel') : user?.email?.split('@')[0] || t('home.friendLabel');
   const today = useToday();
   const { city, day } = useDayPanchangam(today);
+  const thisYear = useYearFestivals(today.y);
+  const nextYear = useYearFestivals(today.y + 1);
   const nextFestival = useMemo(() => {
-    const majorIn = (year: number) => festivalsForYear(year, city).filter((e) => e.kind === 'major');
+    const majorIn = (year: number) => ((year === today.y ? thisYear : nextYear) ?? []).filter((e) => e.kind === 'major');
     const todayMs = Date.UTC(today.y, today.m, today.d);
     const byDate = (a: { y: number; m: number; d: number }, b: { y: number; m: number; d: number }) =>
       Date.UTC(a.y, a.m, a.d) - Date.UTC(b.y, b.m, b.d);
     const upcoming = majorIn(today.y).filter((e) => Date.UTC(e.y, e.m, e.d) >= todayMs).sort(byDate);
     return upcoming[0] ?? majorIn(today.y + 1).sort(byDate)[0] ?? null;
-  }, [today, city]);
+  }, [today, thisYear, nextYear]);
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>

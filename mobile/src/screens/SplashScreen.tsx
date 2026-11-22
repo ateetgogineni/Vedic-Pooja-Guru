@@ -43,7 +43,7 @@ export function SplashScreen() {
             { backgroundColor: colors.surfaceContainerLowest, borderColor: colors.softSand, transform: [{ translateY: float }] },
           ]}
         >
-          <AppText style={{ fontSize: 56 }}>🪔</AppText>
+          <AppText style={{ fontSize: 56, lineHeight: 72 }}>🪔</AppText>
         </Animated.View>
         <View style={styles.textBlock}>
           <AppText variant="mantraDisplay" color="secondary" center>

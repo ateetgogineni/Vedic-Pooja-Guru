@@ -4,7 +4,7 @@
 //    at home), highlights and scrolls to it, and can pause after each
 //    mantra so you can repeat it.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
@@ -28,6 +28,14 @@ const T = {
   sankalpaFilled: { en: 'Filled with today’s panchangam', te: 'ఈరోజు పంచాంగంతో నింపబడింది' },
   noBook: { en: 'The book for this pooja is being prepared.', te: 'ఈ పూజ పుస్తకం సిద్ధమవుతోంది.' },
   ask: { en: 'Ask a doubt', te: 'సందేహం అడగండి' },
+  noVoiceTitle: { en: 'Telugu voice not installed', te: 'తెలుగు స్వరం ఇన్‌స్టాల్ కాలేదు' },
+  noVoiceBody: {
+    en: 'Your phone needs the Telugu voice data (Google Speech Services) to read aloud in Telugu. Install it once — it then works offline.',
+    te: 'తెలుగులో వినిపించడానికి మీ ఫోన్‌లో తెలుగు వాయిస్ డేటా (Google Speech Services) అవసరం. ఒకసారి ఇన్‌స్టాల్ చేస్తే ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది.',
+  },
+  install: { en: 'Install voice', te: 'వాయిస్ ఇన్‌స్టాల్' },
+  english: { en: 'Listen in English', te: 'ఇంగ్లీష్‌లో వినండి' },
+  cancel: { en: 'Cancel', te: 'రద్దు' },
 };
 
 const SPEEDS = [0.38, 0.45, 0.52];
@@ -102,12 +110,28 @@ export function BookReaderScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, index, lang]);
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     if (playing) {
       if (pauseTimer.current) clearTimeout(pauseTimer.current);
       tts.stop();
       setPlaying(false);
-    } else setPlaying(true);
+      return;
+    }
+    if (lang !== 'en' && !(await tts.hasVoice(lang))) {
+      Alert.alert(l(T.noVoiceTitle), l(T.noVoiceBody), [
+        { text: l(T.cancel), style: 'cancel' },
+        {
+          text: l(T.english),
+          onPress: () => {
+            setLang('en');
+            setPlaying(true);
+          },
+        },
+        { text: l(T.install), onPress: () => tts.requestVoiceInstall() },
+      ]);
+      return;
+    }
+    setPlaying(true);
   };
   const jump = (i: number) => {
     if (pauseTimer.current) clearTimeout(pauseTimer.current);
@@ -149,7 +173,12 @@ export function BookReaderScreen() {
         <Pressable onPress={() => setSize((s) => Math.min(3, s + 1))} hitSlop={6} style={styles.iconBtn}>
           <AppText style={{ fontSize: 17, fontWeight: '700', color: colors.primary }}>A+</AppText>
         </Pressable>
-        <Pressable onPress={() => setLang((x) => (x === 'te' ? 'en' : 'te'))} style={[styles.langBtn, { borderColor: colors.primaryContainer }]}>
+        <Pressable onPress={() => {
+            // switching script mid-recitation: stop, let the user press play again
+            tts.stop();
+            setPlaying(false);
+            setLang((x) => (x === 'te' ? 'en' : 'te'));
+          }} style={[styles.langBtn, { borderColor: colors.primaryContainer }]}>
           <AppText variant="labelSm" color="primary">
             {lang === 'te' ? 'ABC' : 'అ'}
           </AppText>

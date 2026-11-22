@@ -12,7 +12,7 @@ import { Icon } from '@/components/ui/icon';
 import { Radius, Spacing } from '@/constants/theme';
 import type { Localized } from '@/lib/i18n';
 import type { DayPanchangam, Period, Span } from '@/lib/panchangam/engine';
-import { festivalsForYear, type FestivalEvent, type FestivalKind } from '@/lib/panchangam/festivals';
+import type { FestivalEvent, FestivalKind } from '@/lib/panchangam/festivals';
 import { fmtDuration, fmtPeriod, fmtTime, fmtTimeRel } from '@/lib/panchangam/format';
 import {
   AYANA_NAMES,
@@ -29,7 +29,7 @@ import {
   WEEKDAY_SHORT,
   YOGA_NAMES,
 } from '@/lib/panchangam/names';
-import { addDays, sameYMD, useCity, useDayPanchangam, useL, useMonthPanchangam, useToday, type YMD } from '@/lib/panchangam/use-panchangam';
+import { addDays, sameYMD, useCity, useDayPanchangam, useL, useMonthPanchangam, useToday, useYearFestivals, type YMD } from '@/lib/panchangam/use-panchangam';
 import { usePrefs } from '@/lib/prefs-context';
 import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation, useAppRoute } from '@/navigation/hooks';
@@ -83,6 +83,7 @@ const T = {
   samvatsaram: { en: 'Samvatsaram', te: 'నామ సంవత్సరం' },
   masam: { en: 'Masam', te: 'మాసం' },
   adhika: { en: 'Adhika', te: 'అధిక' },
+  calculating: { en: 'Calculating festivals for your location…', te: 'మీ ప్రాంతానికి పండుగలు లెక్కిస్తోంది…' },
 } satisfies Record<string, Localized>;
 
 const MONTHS: Localized[] = [
@@ -369,7 +370,7 @@ function MonthView({ date, today, onPick }: { date: YMD; today: YMD; onPick: (d:
               if (!c) return <View key={di} style={[styles.cell, { borderColor: colors.surfaceContainerHigh }]} />;
               const isToday = sameYMD(c, today);
               const isSel = sameYMD(c, date);
-              const fest = c.festivals.find((f) => f.kind === 'major') ?? c.festivals[0];
+              const fest = pickCellFestival(c.festivals);
               const moon = c.brief.tithi === 14 ? '●' : c.brief.tithi === 29 ? '○' : '';
               return (
                 <Pressable
@@ -400,7 +401,7 @@ function MonthView({ date, today, onPick }: { date: YMD; today: YMD; onPick: (d:
                     {l(NAKSHATRA_NAMES[c.brief.nakshatra])}
                   </AppText>
                   {fest ? (
-                    <AppText numberOfLines={2} style={[styles.cellFest, { color: isToday ? colors.onPrimary : kindColor(fest.kind, colors) }]}>
+                    <AppText numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} textBreakStrategy="simple" style={[styles.cellFest, { color: isToday ? colors.onPrimary : kindColor(fest.kind, colors) }]}>
                       {l(fest.name)}
                     </AppText>
                   ) : null}
@@ -437,10 +438,10 @@ const FILTERS: { id: 'all' | FestivalKind; label: Localized }[] = [
 function FestivalsView({ year: initialYear, onPick }: { year: number; onPick: (d: YMD) => void }) {
   const { colors } = useAppTheme();
   const l = useL();
-  const city = useCity();
   const [year, setYear] = useState(initialYear);
   const [filter, setFilter] = useState<'all' | FestivalKind>('major');
-  const events = useMemo(() => festivalsForYear(year, city), [year, city]);
+  const loaded = useYearFestivals(year);
+  const events = useMemo(() => loaded ?? [], [loaded]);
   const list = filter === 'all' ? events : events.filter((e) => e.kind === filter);
   const byMonth = useMemo(() => {
     const g: FestivalEvent[][] = Array.from({ length: 12 }, () => []);
@@ -474,6 +475,11 @@ function FestivalsView({ year: initialYear, onPick }: { year: number; onPick: (d
           </Pressable>
         ))}
       </ScrollView>
+      {!loaded ? (
+        <AppText variant="bodyMd" color="onSurfaceVariant" center>
+          {l(T.calculating)}
+        </AppText>
+      ) : null}
       {byMonth.map((evs, m) =>
         evs.length ? (
           <Section key={m} title={l(MONTHS[m])} icon="event">
@@ -568,6 +574,15 @@ function kindColor(kind: FestivalKind, colors: ReturnType<typeof useAppTheme>['c
     default:
       return colors.primary;
   }
+}
+
+// One name fits in a calendar cell: headline festivals first, then any
+// other major day, then vratas (ekadashi, pradosham…).
+const HEADLINE = ['deepavali', 'vinayaka-chavithi', 'ugadi', 'makara-sankranti', 'vijayadashami', 'maha-shivaratri', 'sri-rama-navami', 'krishnashtami'];
+function pickCellFestival(list: FestivalEvent[]) {
+  return (
+    list.find((f) => HEADLINE.some((h) => f.id.startsWith(`${h}-`))) ?? list.find((f) => f.kind === 'major') ?? list[0]
+  );
 }
 
 function dateLabel(d: YMD, l: (x: Localized) => string) {

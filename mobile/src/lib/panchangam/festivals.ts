@@ -228,3 +228,37 @@ export function festivalsForYear(year: number, city: City): FestivalEvent[] {
 export function festivalsOn(events: FestivalEvent[], y: number, m: number, d: number) {
   return events.filter((e) => e.y === y && e.m === m && e.d === d);
 }
+
+// ------------------------------------------------ async + persistent cache
+// A full year is ~19 ms in Node but several seconds in a debug Hermes
+// build on a mid-range phone, so screens never compute it during render:
+// they use useYearFestivals() (see use-panchangam.ts), which reads the
+// on-device cache or computes in small chunks after the first paint.
+
+/** Bump when festival rules change so stale cached years are recomputed. */
+export const FESTIVAL_RULES_VERSION = 1;
+
+export function peekFestivals(year: number, city: City): FestivalEvent[] | null {
+  return yearCache.get(`${city.id}:${year}`) ?? null;
+}
+
+export function primeFestivals(year: number, city: City, events: FestivalEvent[]) {
+  yearCache.set(`${city.id}:${year}`, events);
+}
+
+const yieldToUI = () => new Promise<void>((r) => setTimeout(r, 0));
+
+/** Same result as festivalsForYear, but yields to the UI between months. */
+export async function festivalsForYearAsync(year: number, city: City): Promise<FestivalEvent[]> {
+  const hit = peekFestivals(year, city);
+  if (hit) return hit;
+  for (let m = 0; m < 12; m++) {
+    const days = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+    for (let d = 1; d <= days; d++) {
+      computeBrief(year, m, d, city);
+      if (d % 8 === 0) await yieldToUI();
+    }
+    await yieldToUI();
+  }
+  return festivalsForYear(year, city);
+}

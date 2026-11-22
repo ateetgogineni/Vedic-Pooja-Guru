@@ -8,24 +8,15 @@ export type Tradition = { id: string; label: Localized; description: Localized; 
 
 export const LANGUAGES: Language[] = [
   { code: 'en', label: 'English', nativeLabel: 'English' },
+  { code: 'te', label: 'Telugu', nativeLabel: 'తెలుగు' },
   { code: 'hi', label: 'Hindi', nativeLabel: 'हिन्दी' },
   { code: 'ta', label: 'Tamil', nativeLabel: 'தமிழ்' },
   { code: 'bn', label: 'Bengali', nativeLabel: 'বাংলা' },
   { code: 'mr', label: 'Marathi', nativeLabel: 'मराठी' },
   { code: 'kn', label: 'Kannada', nativeLabel: 'ಕನ್ನಡ' },
-  { code: 'te', label: 'Telugu', nativeLabel: 'తెలుగు' },
 ];
 
 export const TRADITIONS: Tradition[] = [
-  {
-    id: 'north_indian',
-    label: { en: 'North Indian', te: 'ఉత్తర భారత' },
-    description: {
-      en: 'Includes practices typical of UP, Punjab, Rajasthan, and surrounding regions.',
-      te: 'యుపి, పంజాబ్, రాజస్థాన్ మరియు పరిసర ప్రాంతాల సాధారణ ఆచారాలను కలిగి ఉంటుంది.',
-    },
-    icon: 'temple-hindu',
-  },
   {
     id: 'telugu',
     label: { en: 'Telugu (Andhra / Telangana)', te: 'తెలుగు (ఆంధ్ర / తెలంగాణ)' },
@@ -34,6 +25,15 @@ export const TRADITIONS: Tradition[] = [
       te: 'వ్రత కల్ప విధానం: ముందుగా పసుపు గణపతి, పత్రి పూజ, అక్షతలతో వ్రత కథ, ఉండ్రాళ్ళు & కుడుములు.',
     },
     icon: 'local-florist',
+  },
+  {
+    id: 'north_indian',
+    label: { en: 'North Indian', te: 'ఉత్తర భారత' },
+    description: {
+      en: 'Includes practices typical of UP, Punjab, Rajasthan, and surrounding regions.',
+      te: 'యుపి, పంజాబ్, రాజస్థాన్ మరియు పరిసర ప్రాంతాల సాధారణ ఆచారాలను కలిగి ఉంటుంది.',
+    },
+    icon: 'temple-hindu',
   },
   {
     id: 'tamil',

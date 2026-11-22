@@ -10,6 +10,7 @@ import { TextField } from '@/components/ui/text-field';
 import { TopBar } from '@/components/ui/top-bar';
 import { Radius, Spacing } from '@/constants/theme';
 import { FREE_DELIVERY_ABOVE, formatINR, getProduct } from '@/data/store';
+import { WEEKDAY_SHORT } from '@/lib/panchangam/names';
 import { addDays, useL, useToday } from '@/lib/panchangam/use-panchangam';
 import { useStore, type Address } from '@/lib/store-context';
 import { useAppTheme } from '@/lib/theme-context';
@@ -205,7 +206,7 @@ export function CartScreen() {
                     {d.d}
                   </AppText>
                   <AppText style={{ fontSize: 11, color: when === i ? colors.onPrimary : colors.onSurfaceVariant }}>
-                    {new Date(Date.UTC(d.y, d.m, d.d)).toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' })}
+                    {l(WEEKDAY_SHORT[new Date(Date.UTC(d.y, d.m, d.d)).getUTCDay()])}
                   </AppText>
                 </Pressable>
               ))}

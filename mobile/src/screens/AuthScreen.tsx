@@ -65,7 +65,7 @@ export function AuthScreen() {
   return (
     <Screen scroll contentStyle={styles.content} edges={['top', 'bottom']}>
       <View style={styles.logoBlock}>
-        <AppText style={{ fontSize: 40 }}>🪔</AppText>
+        <AppText style={{ fontSize: 40, lineHeight: 52 }}>🪔</AppText>
         <AppText variant="mantraDisplay" color="primary" center style={{ marginTop: 8 }}>
           Vedic Pooja Guru
         </AppText>

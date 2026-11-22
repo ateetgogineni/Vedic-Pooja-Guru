@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ScrollView } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
@@ -30,7 +30,7 @@ export function LanguageScreen() {
           </AppText>
         </View>
 
-        <View style={{ flex: 1 }}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: Spacing.stackSm, paddingBottom: Spacing.stackSm }} showsVerticalScrollIndicator={false}>
           {LANGUAGES.map((lang) => (
             <SelectableRow
               key={lang.code}
@@ -40,7 +40,7 @@ export function LanguageScreen() {
               onPress={() => setLanguageCode(lang.code)}
             />
           ))}
-        </View>
+        </ScrollView>
 
         <Button
           label={t(fromSettings ? 'common.save' : 'common.continue')}

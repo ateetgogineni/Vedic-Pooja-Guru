@@ -1,4 +1,5 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 
 import { Icon } from '@/components/ui/icon';
@@ -26,6 +27,7 @@ function TabIcon({ name, color, focused }: { name: string; color: ColorValue; fo
 export function TabNavigator() {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -34,7 +36,13 @@ export function TabNavigator() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.onSurfaceVariant,
-        tabBarStyle: { backgroundColor: colors.surfaceContainer, borderTopWidth: 0 },
+        // Room for the 28px icon pill + label, above the gesture/nav bar.
+        tabBarStyle: {
+          backgroundColor: colors.surfaceContainer,
+          borderTopWidth: 0,
+          height: 64 + insets.bottom,
+          paddingBottom: insets.bottom + 6,
+        },
         tabBarLabelStyle: { fontFamily: Type.labelSm.fontFamily, fontSize: 11 },
         tabBarItemStyle: { paddingTop: 4 },
       }}
