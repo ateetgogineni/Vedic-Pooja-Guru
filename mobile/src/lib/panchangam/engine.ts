@@ -114,6 +114,11 @@ function riseSet(body: Astronomy.Body, city: City, dir: 1 | -1, from: Date, days
   return t ? t.date : null;
 }
 
+function moonCrossing(city: City, dir: 1 | -1, from: Date, days: number): Date | null {
+  const t = Astronomy.SearchAltitude(Astronomy.Body.Moon, observer(city), dir, from, days, 0);
+  return t ? t.date : null;
+}
+
 // ---------------------------------------------------------- lunar month
 
 export type Lunation = { start: Date; end: Date; masa: number; adhika: boolean };
@@ -237,9 +242,15 @@ export function computeDay(y: number, m: number, d: number, city: City): DayPanc
   const sunrise = riseSet(Astronomy.Body.Sun, city, 1, midnight) ?? new Date(midnight.getTime() + 6 * 3600000);
   const sunset = riseSet(Astronomy.Body.Sun, city, -1, sunrise) ?? new Date(midnight.getTime() + 18 * 3600000);
   const nextSunrise = riseSet(Astronomy.Body.Sun, city, 1, sunset) ?? new Date(sunrise.getTime() + DAY_MS);
-  const moonrise = riseSet(Astronomy.Body.Moon, city, 1, midnight, 1);
-  // moonset that follows this day's moonrise (may fall on the next date)
-  const moonset = riseSet(Astronomy.Body.Moon, city, -1, moonrise ?? midnight, 1.1);
+  // Panchangam convention (matches Drik Panchang to ±0.5 min): the first
+  // moonrise / moonset after this day's sunrise and before the next one,
+  // measured at the Moon's *centre* crossing 0° altitude — not the upper
+  // limb + refraction used for the Sun (that ran ~4 min early/late).
+  // Either can be null: about once a month the Moon doesn't rise (or set)
+  // within a panchangam day.
+  const panchangamDays = (nextSunrise.getTime() - sunrise.getTime()) / DAY_MS;
+  const moonrise = moonCrossing(city, 1, sunrise, panchangamDays);
+  const moonset = moonCrossing(city, -1, sunrise, panchangamDays);
 
   const tithis = segments(elongation, 12, 30, sunrise, nextSunrise, 10);
   const nakSpans = segments(moonSidereal, NAK_SPAN, 27, sunrise, nextSunrise, 11.5);

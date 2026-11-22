@@ -83,6 +83,7 @@ const T = {
   samvatsaram: { en: 'Samvatsaram', te: 'నామ సంవత్సరం' },
   masam: { en: 'Masam', te: 'మాసం' },
   adhika: { en: 'Adhika', te: 'అధిక' },
+  noEvent: { en: 'None today', te: 'ఈరోజు లేదు' },
   calculating: { en: 'Calculating festivals for your location…', te: 'మీ ప్రాంతానికి పండుగలు లెక్కిస్తోంది…' },
 } satisfies Record<string, Localized>;
 
@@ -156,6 +157,8 @@ function DayView({ date, setDate, today }: { date: YMD; setDate: (d: YMD) => voi
   const { city, day: p, festivals } = useDayPanchangam(date);
   const [showHora, setShowHora] = useState(false);
   const tm = (x: Date | null) => (x ? fmtTimeRel(x, city, date, languageCode) : '—');
+  // rise/set: rounded minute; null = the Moon doesn't rise/set this panchangam day
+  const rs = (x: Date | null) => (x ? fmtTimeRel(x, city, date, languageCode, true) : l(T.noEvent));
   const pr = (x: Period) => `${tm(x.start)} – ${tm(x.end)}`;
 
   const spans = (list: Span[], name: (i: number) => Localized) =>
@@ -252,11 +255,11 @@ function DayView({ date, setDate, today }: { date: YMD; setDate: (d: YMD) => voi
       </Section>
 
       <Section title={l(T.sunMoon)} icon="wb-sunny">
-        <KV k={l(T.sunrise)} v={fmtTime(p.sunrise, city, languageCode)} />
-        <KV k={l(T.sunset)} v={fmtTime(p.sunset, city, languageCode)} />
+        <KV k={l(T.sunrise)} v={fmtTime(p.sunrise, city, languageCode, true)} />
+        <KV k={l(T.sunset)} v={fmtTime(p.sunset, city, languageCode, true)} />
         <KV k={l(T.dayLen)} v={fmtDuration(p.sunset.getTime() - p.sunrise.getTime())} />
-        <KV k={l(T.moonrise)} v={tm(p.moonrise)} />
-        <KV k={l(T.moonset)} v={tm(p.moonset)} />
+        <KV k={l(T.moonrise)} v={rs(p.moonrise)} />
+        <KV k={l(T.moonset)} v={rs(p.moonset)} />
         <KV k={l(T.sunRasi)} v={l(RASI_NAMES[p.sunRasi])} />
         <KV
           k={l(T.moonRasi)}

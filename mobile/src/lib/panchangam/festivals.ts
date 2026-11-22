@@ -236,7 +236,7 @@ export function festivalsOn(events: FestivalEvent[], y: number, m: number, d: nu
 // on-device cache or computes in small chunks after the first paint.
 
 /** Bump when festival rules change so stale cached years are recomputed. */
-export const FESTIVAL_RULES_VERSION = 1;
+export const FESTIVAL_RULES_VERSION = 2;
 
 export function peekFestivals(year: number, city: City): FestivalEvent[] | null {
   return yearCache.get(`${city.id}:${year}`) ?? null;

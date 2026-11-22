@@ -5,10 +5,19 @@ function pad(n: number) {
   return n < 10 ? `0${n}` : `${n}`;
 }
 
+// Minute convention, chosen empirically against Drik Panchang:
+//  • rise/set times (Sun, Moon) are rounded to the nearest minute;
+//  • everything else (tithi/nakshatra ends, kalams) is truncated.
+// Each choice matches Drik's printed minute most often for its kind.
+function toLocal(date: Date, city: City, round: boolean) {
+  const ms = date.getTime() + city.utcOffset * 60000;
+  return new Date(round ? Math.round(ms / 60000) * 60000 : ms);
+}
+
 /** Clock time of `date` in the city's zone, e.g. "06:24 AM". */
-export function fmtTime(date: Date | null | undefined, city: City, lang = 'en') {
+export function fmtTime(date: Date | null | undefined, city: City, lang = 'en', round = false) {
   if (!date) return '—';
-  const local = new Date(date.getTime() + city.utcOffset * 60000);
+  const local = toLocal(date, city, round);
   const h = local.getUTCHours();
   const m = local.getUTCMinutes();
   const h12 = h % 12 === 0 ? 12 : h % 12;
@@ -17,12 +26,12 @@ export function fmtTime(date: Date | null | undefined, city: City, lang = 'en') 
 }
 
 /** Like fmtTime, but adds the day when the instant isn't on `ref` local date. */
-export function fmtTimeRel(date: Date, city: City, ref: { y: number; m: number; d: number }, lang = 'en') {
-  const local = new Date(date.getTime() + city.utcOffset * 60000);
+export function fmtTimeRel(date: Date, city: City, ref: { y: number; m: number; d: number }, lang = 'en', round = false) {
+  const local = toLocal(date, city, round);
   const same = local.getUTCFullYear() === ref.y && local.getUTCMonth() === ref.m && local.getUTCDate() === ref.d;
-  if (same) return fmtTime(date, city, lang);
+  if (same) return fmtTime(date, city, lang, round);
   const mon = local.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
-  return `${fmtTime(date, city, lang)}, ${mon}`;
+  return `${fmtTime(date, city, lang, round)}, ${mon}`;
 }
 
 export function fmtPeriod(p: Period, city: City, lang = 'en') {

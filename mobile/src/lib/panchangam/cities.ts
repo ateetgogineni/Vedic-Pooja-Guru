@@ -17,7 +17,7 @@ const IST = 330;
 
 export const CITIES: City[] = [
   // Telangana
-  { id: 'hyderabad', name: 'Hyderabad', te: 'హైదరాబాద్', state: 'Telangana', lat: 17.385, lon: 78.4867, utcOffset: IST },
+  { id: 'hyderabad', name: 'Hyderabad', te: 'హైదరాబాద్', state: 'Telangana', lat: 17.38405, lon: 78.45636, utcOffset: IST },
   { id: 'warangal', name: 'Warangal', te: 'వరంగల్', state: 'Telangana', lat: 17.9689, lon: 79.5941, utcOffset: IST },
   { id: 'karimnagar', name: 'Karimnagar', te: 'కరీంనగర్', state: 'Telangana', lat: 18.4386, lon: 79.1288, utcOffset: IST },
   { id: 'nizamabad', name: 'Nizamabad', te: 'నిజామాబాద్', state: 'Telangana', lat: 18.6725, lon: 78.094, utcOffset: IST },
@@ -35,7 +35,7 @@ export const CITIES: City[] = [
   { id: 'srikakulam', name: 'Srikakulam', te: 'శ్రీకాకుళం', state: 'Andhra Pradesh', lat: 18.2949, lon: 83.8938, utcOffset: IST },
   // Rest of India
   { id: 'bengaluru', name: 'Bengaluru', te: 'బెంగళూరు', state: 'Karnataka', lat: 12.9716, lon: 77.5946, utcOffset: IST },
-  { id: 'chennai', name: 'Chennai', te: 'చెన్నై', state: 'Tamil Nadu', lat: 13.0827, lon: 80.2707, utcOffset: IST },
+  { id: 'chennai', name: 'Chennai', te: 'చెన్నై', state: 'Tamil Nadu', lat: 13.08784, lon: 80.27847, utcOffset: IST },
   { id: 'mumbai', name: 'Mumbai', te: 'ముంబై', state: 'Maharashtra', lat: 19.076, lon: 72.8777, utcOffset: IST },
   { id: 'pune', name: 'Pune', te: 'పూణే', state: 'Maharashtra', lat: 18.5204, lon: 73.8567, utcOffset: IST },
   { id: 'delhi', name: 'New Delhi', te: 'న్యూ ఢిల్లీ', state: 'Delhi', lat: 28.6139, lon: 77.209, utcOffset: IST },
