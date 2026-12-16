@@ -3,8 +3,6 @@
  * Keep this file as the single source of truth for colour, type, spacing
  * and radius so every screen stays visually consistent.
  */
-import { Platform } from 'react-native';
-
 export interface ThemeColors {
   outline: string;
   background: string;
@@ -133,25 +131,55 @@ export const DarkColors: ThemeColors = {
   card: '#28222f',
 };
 
-// No bundled Noto Sans/Serif font files ship with this bare-RN project (see
-// mobile/README.md for how to add the real .ttf files and native-link them
-// with `npx react-native-asset`). Until then we fall back to each
-// platform's built-in serif/sans-serif families, which still honours the
-// "serif headlines, sans body" structure from DESIGN.md.
-const serifFamily = Platform.select<string | undefined>({ android: 'serif', ios: 'Georgia', default: 'serif' });
-const sansFamily = Platform.select<string | undefined>({ android: 'sans-serif', ios: undefined, default: undefined });
+// Fonts (all Google Fonts, SIL OFL 1.1 — files in assets/fonts, licences in
+// assets/font-licenses; linked with `npx react-native-asset`):
+//   serif headings / mantras  Latin: Playfair Display   Telugu: Noto Serif Telugu
+//   body / UI                 Latin + Telugu: Hind Guntur
+// Custom fonts have one file per weight, so the family name carries the weight
+// ("PlayfairDisplay-Bold"). AppText resolves family + weight (and Telugu vs
+// Latin) per piece of text; use `fontFile` if you ever need it directly.
+export type FontRole = 'serif' | 'sans';
+type WeightName = 'Regular' | 'Medium' | 'SemiBold' | 'Bold';
+
+const FONT_BASE = {
+  serifLatin: 'PlayfairDisplay',
+  serifTelugu: 'NotoSerifTelugu',
+  sans: 'HindGuntur',
+} as const;
+
+export function weightName(weight?: string | number): WeightName {
+  const w = weight === 'bold' ? 700 : weight === 'normal' || weight == null ? 400 : Number(weight);
+  if (w >= 700) return 'Bold';
+  if (w >= 600) return 'SemiBold';
+  if (w >= 500) return 'Medium';
+  return 'Regular';
+}
+
+export function fontFile(role: FontRole, weight?: string | number, telugu = false): string {
+  const base = role === 'sans' ? FONT_BASE.sans : telugu ? FONT_BASE.serifTelugu : FONT_BASE.serifLatin;
+  return `${base}-${weightName(weight)}`;
+}
+
+/** Which role a (possibly already resolved) font family name belongs to. */
+export function fontRoleOf(family?: string): FontRole {
+  return family && (family.startsWith(FONT_BASE.serifLatin) || family.startsWith(FONT_BASE.serifTelugu)) ? 'serif' : 'sans';
+}
+
+const serifFamily = fontFile('serif');
+const sansFamily = fontFile('sans');
 
 export const FontFamilies = { serif: serifFamily, sans: sansFamily };
 
-// Typography scale — matches DESIGN.md `typography` tokens.
+// Typography scale — matches DESIGN.md `typography` tokens. `fontWeight` is
+// kept as the weight source; AppText swaps it for the matching font file.
 export const Type = {
-  mantraDisplay: { fontFamily: serifFamily, fontWeight: '500' as const, fontSize: 26, lineHeight: 44, letterSpacing: 0.5 },
-  headlineLg: { fontFamily: serifFamily, fontWeight: '700' as const, fontSize: 32, lineHeight: 40 },
-  headlineLgMobile: { fontFamily: serifFamily, fontWeight: '700' as const, fontSize: 28, lineHeight: 36 },
-  headlineMd: { fontFamily: serifFamily, fontWeight: '600' as const, fontSize: 24, lineHeight: 32 },
-  bodyLg: { fontFamily: sansFamily, fontSize: 18, lineHeight: 28 },
-  bodyMd: { fontFamily: sansFamily, fontSize: 16, lineHeight: 24 },
-  labelSm: { fontFamily: sansFamily, fontWeight: '600' as const, fontSize: 12, lineHeight: 16, letterSpacing: 0.6 },
+  mantraDisplay: { fontFamily: fontFile('serif', '500'), fontWeight: '500' as const, fontSize: 26, lineHeight: 44, letterSpacing: 0.5 },
+  headlineLg: { fontFamily: fontFile('serif', '700'), fontWeight: '700' as const, fontSize: 32, lineHeight: 40 },
+  headlineLgMobile: { fontFamily: fontFile('serif', '700'), fontWeight: '700' as const, fontSize: 28, lineHeight: 36 },
+  headlineMd: { fontFamily: fontFile('serif', '600'), fontWeight: '600' as const, fontSize: 24, lineHeight: 32 },
+  bodyLg: { fontFamily: fontFile('sans', '400'), fontWeight: '400' as const, fontSize: 18, lineHeight: 28 },
+  bodyMd: { fontFamily: fontFile('sans', '400'), fontWeight: '400' as const, fontSize: 16, lineHeight: 24 },
+  labelSm: { fontFamily: fontFile('sans', '600'), fontWeight: '600' as const, fontSize: 12, lineHeight: 16, letterSpacing: 0.6 },
 } as const;
 
 // Spacing scale — matches DESIGN.md `spacing` tokens (rem -> px, 1rem = 16).

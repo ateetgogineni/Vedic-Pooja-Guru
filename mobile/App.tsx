@@ -6,7 +6,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AstrologyProvider } from '@/lib/astrology-context';
 import { AuthProvider } from '@/lib/auth-context';
+import { DhyanaProvider } from '@/lib/dhyana-context';
 import { PrefsProvider } from '@/lib/prefs-context';
+import { StoreProvider } from '@/lib/store-context';
 import { AppThemeProvider } from '@/lib/theme-context';
 import { RootNavigator } from '@/navigation/RootNavigator';
 
@@ -16,13 +18,17 @@ export default function App() {
       <SafeAreaProvider>
         <AppThemeProvider>
           <AuthProvider>
-            <PrefsProvider>
-              <AstrologyProvider>
-                <NavigationContainer>
-                  <RootNavigator />
-                </NavigationContainer>
-              </AstrologyProvider>
-            </PrefsProvider>
+            <StoreProvider>
+              <DhyanaProvider>
+                <PrefsProvider>
+                  <AstrologyProvider>
+                    <NavigationContainer>
+                      <RootNavigator />
+                    </NavigationContainer>
+                  </AstrologyProvider>
+                </PrefsProvider>
+              </DhyanaProvider>
+            </StoreProvider>
           </AuthProvider>
         </AppThemeProvider>
       </SafeAreaProvider>

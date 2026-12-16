@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
@@ -32,7 +32,7 @@ export function TraditionScreen() {
           </AppText>
         </View>
 
-        <View style={{ flex: 1, gap: Spacing.gutter }}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: Spacing.gutter, paddingBottom: Spacing.stackSm }} showsVerticalScrollIndicator={false}>
           {TRADITIONS.map((tr) => {
             const selected = traditionId === tr.id;
             return (
@@ -72,7 +72,7 @@ export function TraditionScreen() {
               </Pressable>
             );
           })}
-        </View>
+        </ScrollView>
 
         <Button
           label={t(fromSettings ? 'common.save' : 'common.continue')}

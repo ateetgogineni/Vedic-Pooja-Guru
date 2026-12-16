@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Screen } from '@/components/ui/screen';
 import { Spacing } from '@/constants/theme';
 import { useTranslation } from '@/lib/i18n';
@@ -43,11 +44,11 @@ export function SplashScreen() {
             { backgroundColor: colors.surfaceContainerLowest, borderColor: colors.softSand, transform: [{ translateY: float }] },
           ]}
         >
-          <AppText style={{ fontSize: 56 }}>🪔</AppText>
+          <Art name="app-logo" size={140} style={{ borderRadius: 32 }} />
         </Animated.View>
         <View style={styles.textBlock}>
           <AppText variant="mantraDisplay" color="secondary" center>
-            Vedic Pooja Guru
+            Puja Guru
           </AppText>
           <AppText variant="bodyMd" color="onSurfaceVariant" center style={{ marginTop: 8, opacity: 0.8 }}>
             {t('splash.tagline')}
@@ -72,9 +73,9 @@ const styles = StyleSheet.create({
   content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.marginMobile },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.stackMd },
   logoCircle: {
-    width: 128,
-    height: 128,
-    borderRadius: 64,
+    width: 190,
+    height: 190,
+    borderRadius: 95,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

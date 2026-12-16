@@ -37,5 +37,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.gutter,
     paddingVertical: 12,
     fontSize: 16,
+    fontFamily: 'HindGuntur-Regular',
   },
 });

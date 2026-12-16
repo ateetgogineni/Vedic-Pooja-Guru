@@ -14,15 +14,19 @@ export type RootStackParamList = {
   Help: undefined;
   Profile: undefined;
   AstrologyProfile: undefined;
-  FestivalDetail: { id: string };
+  Reader: { id: string; mode?: 'read' | 'listen' };
+  DhyanaPlayer: { id: string };
+  Product: { id: string };
+  Cart: undefined;
+  Orders: undefined;
 };
 
 export type TabParamList = {
   Home: undefined;
   Library: undefined;
-  Assistant: undefined;
-  Panchangam: undefined;
-  Festivals: undefined;
+  Panchangam: { date?: string; view?: 'day' | 'month' | 'festivals' } | undefined;
+  Dhyana: undefined;
+  Store: undefined;
 };
 
 // Screens inside the tab navigator still need to reach root-stack-only

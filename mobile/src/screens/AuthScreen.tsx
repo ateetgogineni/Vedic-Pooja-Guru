@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
@@ -65,9 +66,9 @@ export function AuthScreen() {
   return (
     <Screen scroll contentStyle={styles.content} edges={['top', 'bottom']}>
       <View style={styles.logoBlock}>
-        <AppText style={{ fontSize: 40 }}>🪔</AppText>
+        <Art name="app-logo" size={92} style={{ borderRadius: 22 }} />
         <AppText variant="mantraDisplay" color="primary" center style={{ marginTop: 8 }}>
-          Vedic Pooja Guru
+          Puja Guru
         </AppText>
       </View>
 

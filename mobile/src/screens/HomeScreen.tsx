@@ -1,17 +1,30 @@
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { POOJA_ART } from '@/constants/art-map';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Radius, Spacing } from '@/constants/theme';
 import { getSampleGuidance } from '@/data/astrology';
 import { localize, poojas } from '@/data/poojas';
 import { useAstrologyProfile } from '@/lib/astrology-context';
 import { useAuth } from '@/lib/auth-context';
-import { useTranslation } from '@/lib/i18n';
+import { useTranslation, type Localized } from '@/lib/i18n';
+import { fmtPeriod } from '@/lib/panchangam/format';
+import { NAKSHATRA_NAMES, PAKSHA_NAMES, tithiName } from '@/lib/panchangam/names';
+import { useDayPanchangam, useToday, useYearFestivals } from '@/lib/panchangam/use-panchangam';
 import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation } from '@/navigation/hooks';
+
+const MONTHS: Localized[] = [
+  { en: 'January', te: 'జనవరి' }, { en: 'February', te: 'ఫిబ్రవరి' }, { en: 'March', te: 'మార్చి' },
+  { en: 'April', te: 'ఏప్రిల్' }, { en: 'May', te: 'మే' }, { en: 'June', te: 'జూన్' },
+  { en: 'July', te: 'జూలై' }, { en: 'August', te: 'ఆగస్టు' }, { en: 'September', te: 'సెప్టెంబర్' },
+  { en: 'October', te: 'అక్టోబర్' }, { en: 'November', te: 'నవంబర్' }, { en: 'December', te: 'డిసెంబర్' },
+];
 
 export function HomeScreen() {
   const { colors } = useAppTheme();
@@ -20,12 +33,24 @@ export function HomeScreen() {
   const { user, isGuest } = useAuth();
   const { profile, isComplete } = useAstrologyProfile();
   const name = isGuest ? t('home.guestLabel') : user?.email?.split('@')[0] || t('home.friendLabel');
+  const today = useToday();
+  const { city, day } = useDayPanchangam(today);
+  const thisYear = useYearFestivals(today.y);
+  const nextYear = useYearFestivals(today.y + 1);
+  const nextFestival = useMemo(() => {
+    const majorIn = (year: number) => ((year === today.y ? thisYear : nextYear) ?? []).filter((e) => e.kind === 'major');
+    const todayMs = Date.UTC(today.y, today.m, today.d);
+    const byDate = (a: { y: number; m: number; d: number }, b: { y: number; m: number; d: number }) =>
+      Date.UTC(a.y, a.m, a.d) - Date.UTC(b.y, b.m, b.d);
+    const upcoming = majorIn(today.y).filter((e) => Date.UTC(e.y, e.m, e.d) >= todayMs).sort(byDate);
+    return upcoming[0] ?? majorIn(today.y + 1).sort(byDate)[0] ?? null;
+  }, [today, thisYear, nextYear]);
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.surfaceContainer }]}>
         <AppText variant="mantraDisplay" color="primary">
-          Vedic Pooja Guru
+          Puja Guru
         </AppText>
         <Pressable
           onPress={() => navigation.navigate('Profile')}
@@ -55,9 +80,12 @@ export function HomeScreen() {
                 <AppText variant="labelSm" color="primary" style={{ marginBottom: 4 }}>
                   {t('home.todaysPanchangam')}
                 </AppText>
-                <AppText variant="headlineMd">Dashami Tithi</AppText>
+                <AppText variant="headlineMd">
+                  {localize(tithiName(day.tithis[0].index), languageCode)} {t('panchangam.tithi')}
+                </AppText>
                 <AppText variant="bodyMd" color="onSurfaceVariant" style={{ marginTop: 4 }}>
-                  Shukla Paksha • Thursday
+                  {localize(PAKSHA_NAMES[day.paksha], languageCode)} • {localize(NAKSHATRA_NAMES[day.nakshatras[0].index], languageCode)}{' '}
+                  {t('panchangam.nakshatra')}
                 </AppText>
               </View>
               <IconBadge icon="calendar-today" bg="surfaceContainerLowest" />
@@ -70,7 +98,7 @@ export function HomeScreen() {
                     {t('home.auspiciousMuhurat')}
                   </AppText>
                   <AppText variant="labelSm" style={{ fontWeight: '600' }} numberOfLines={1}>
-                    06:45 — 08:30 AM
+                    {fmtPeriod(day.abhijit, city, languageCode)}
                   </AppText>
                 </View>
               </View>
@@ -78,10 +106,10 @@ export function HomeScreen() {
                 <Icon name="block" color={colors.error} size={16} />
                 <View style={{ flex: 1 }}>
                   <AppText variant="labelSm" style={{ color: colors.onErrorContainer }} numberOfLines={1}>
-                    {t('home.durmuhurat')}
+                    {t('home.rahuKalam')}
                   </AppText>
                   <AppText variant="labelSm" style={{ color: colors.onErrorContainer, fontWeight: '600' }} numberOfLines={1}>
-                    12:15 — 01:00 PM
+                    {fmtPeriod(day.rahu, city, languageCode)}
                   </AppText>
                 </View>
               </View>
@@ -89,14 +117,16 @@ export function HomeScreen() {
           </Pressable>
 
           <Pressable
-            onPress={() => navigation.navigate('Festivals')}
+            onPress={() => navigation.navigate('Panchangam', { view: 'festivals' })}
             style={[styles.aiCard, { backgroundColor: colors.surfaceContainer, borderColor: colors.surfaceContainerHigh }]}
           >
             <IconBadge icon="festival" bg="muhuratAmber" color="onPrimary" />
             <View>
               <AppText variant="headlineMd">{t('home.festivalCalendar')}</AppText>
               <AppText variant="bodyMd" color="onSurfaceVariant" style={{ marginTop: 4 }}>
-                {t('home.festivalCalendarSubtitle')}
+                {nextFestival
+                  ? `${localize(nextFestival.name, languageCode)} · ${nextFestival.d} ${localize(MONTHS[nextFestival.m], languageCode)}`
+                  : t('home.festivalCalendarSubtitle')}
               </AppText>
             </View>
           </Pressable>
@@ -132,19 +162,13 @@ export function HomeScreen() {
         </Pressable>
 
         <View style={styles.quickRow}>
-          <Pressable
-            onPress={() => Alert.alert(t('common.comingSoon'), t('home.dailyPujaComingSoonBody'))}
-            style={[styles.quickBtn, { backgroundColor: colors.primaryContainer }]}
-          >
+          <Pressable onPress={() => navigation.navigate('Library')} style={[styles.quickBtn, { backgroundColor: colors.primaryContainer }]}>
             <Icon name="self-improvement" color={colors.onPrimary} size={20} />
             <AppText variant="bodyLg" style={{ color: colors.onPrimary, fontWeight: '600' }}>
               {t('home.startDailyPuja')}
             </AppText>
           </Pressable>
-          <Pressable
-            onPress={() => Alert.alert(t('common.comingSoon'), t('home.meditationComingSoonBody'))}
-            style={[styles.quickBtnOutline, { borderColor: colors.primaryContainer }]}
-          >
+          <Pressable onPress={() => navigation.navigate('Dhyana')} style={[styles.quickBtnOutline, { borderColor: colors.primaryContainer }]}>
             <AppText variant="bodyLg" color="primary" style={{ fontWeight: '600' }}>
               {t('home.continueMeditation')}
             </AppText>
@@ -163,7 +187,7 @@ export function HomeScreen() {
                 style={[styles.poojaCard, { backgroundColor: colors.softSand, borderColor: colors.outlineVariant }]}
               >
                 <View style={[styles.poojaHero, { backgroundColor: colors.surfaceContainerHighest }]}>
-                  <Icon name={p.icon} color={colors.primaryContainer} size={40} />
+                  {POOJA_ART[p.id] ? <Art name={POOJA_ART[p.id]} size={72} /> : <Icon name={p.icon} color={colors.primaryContainer} size={40} />}
                 </View>
                 <View style={{ padding: Spacing.gutter, gap: 4 }}>
                   <AppText variant="labelSm" color="sacredGreen">

@@ -4,20 +4,40 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-nat
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { ITEM_ART, POOJA_ART } from '@/constants/art-map';
 import { Screen } from '@/components/ui/screen';
 import { TopBar } from '@/components/ui/top-bar';
 import { Radius, Spacing } from '@/constants/theme';
+import { getBook } from '@/data/books';
 import { getPoojaById, localize } from '@/data/poojas';
+import { REGIONAL_NOTES } from '@/data/regional';
+import { TRADITIONS, usePrefs } from '@/lib/prefs-context';
 import { useTranslation } from '@/lib/i18n';
 import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation, useAppRoute } from '@/navigation/hooks';
 
 const PREVIEW_COUNT = 5;
 
+const TX = {
+  book: { en: 'Pooja book', te: 'పూజా పుస్తకం' },
+  read: { en: 'Read book', te: 'పుస్తకం చదవండి' },
+  listen: { en: 'Pujari mode', te: 'పురోహిత విధానం' },
+  listenHint: {
+    en: 'Pujari mode reads every step and mantra aloud — follow along like a priest is at home.',
+    te: 'పురోహిత విధానంలో ప్రతి అడుగు, మంత్రం వినిపిస్తుంది — ఇంటికి పురోహితులు వచ్చినట్లుగా పూజ చేయండి.',
+  },
+  regional: { en: 'How it differs by region', te: 'ప్రాంతాల వారీ తేడాలు' },
+  change: { en: 'Change', te: 'మార్చండి' },
+  yours: { en: 'your tradition', te: 'మీ సంప్రదాయం' },
+  naivedyam: { en: 'Naivedyam', te: 'నైవేద్యం' },
+};
+
 export function PoojaDetailScreen() {
   const { colors } = useAppTheme();
   const { t, languageCode } = useTranslation();
+  const { traditionId } = usePrefs();
   const navigation = useAppNavigation();
   const { id } = useAppRoute('PoojaDetail').params;
   const pooja = getPoojaById(id);
@@ -35,6 +55,9 @@ export function PoojaDetailScreen() {
   }
 
   const hasContent = pooja.items.length > 0 && pooja.steps.length > 0;
+  const book = getBook(pooja.id);
+  // The user's own tradition first, then the rest.
+  const regional = [...(REGIONAL_NOTES[pooja.id] ?? [])].sort((a, b) => Number(b.tradition === traditionId) - Number(a.tradition === traditionId));
   const previewItems = pooja.items.slice(0, PREVIEW_COUNT);
   const remaining = pooja.items.length - previewItems.length;
 
@@ -44,7 +67,7 @@ export function PoojaDetailScreen() {
     <Screen scroll edges={['top', 'bottom']} contentStyle={{ paddingBottom: 140 }}>
       <TopBar />
       <View style={[styles.hero, { backgroundColor: colors.softSand }]}>
-        <Icon name={pooja.icon} size={72} color={colors.primaryContainer} />
+        {POOJA_ART[pooja.id] ? <Art name={POOJA_ART[pooja.id]} size={190} /> : <Icon name={pooja.icon} size={72} color={colors.primaryContainer} />}
       </View>
 
       <View style={styles.body}>
@@ -93,7 +116,7 @@ export function PoojaDetailScreen() {
               {previewItems.map((item) => (
                 <View key={item.key} style={styles.itemPreview}>
                   <View style={[styles.itemCircle, { backgroundColor: colors.warmIvory, borderColor: colors.outlineVariant }]}>
-                    <Icon name={item.icon} color={colors.primary} size={24} />
+                    {ITEM_ART[item.key] ? <Art name={ITEM_ART[item.key]} size={44} /> : <Icon name={item.icon} color={colors.primary} size={24} />}
                   </View>
                   <AppText variant="labelSm" color="onSurfaceVariant" center numberOfLines={1}>
                     {localize(item.name, languageCode)}
@@ -121,6 +144,81 @@ export function PoojaDetailScreen() {
             </AppText>
           </Card>
         )}
+
+        {book ? (
+          <Card style={{ marginTop: Spacing.stackMd, gap: Spacing.gutter }}>
+            <View style={styles.bookHead}>
+              <View style={[styles.bookIcon, { backgroundColor: colors.primaryContainer }]}>
+                <Icon name="menu-book" color={colors.onPrimary} size={22} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <AppText variant="labelSm" color="primary">
+                  {localize(TX.book, languageCode).toUpperCase()}
+                </AppText>
+                <AppText variant="bodyLg" style={{ fontWeight: '700' }}>
+                  {localize(book.title, languageCode)}
+                </AppText>
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', gap: Spacing.stackSm }}>
+              <Button
+                label={localize(TX.read, languageCode)}
+                variant="secondary"
+                icon="chrome-reader-mode"
+                onPress={() => navigation.navigate('Reader', { id: pooja.id, mode: 'read' })}
+                fullWidth={false}
+                style={{ flex: 1 }}
+              />
+              <Button
+                label={localize(TX.listen, languageCode)}
+                icon="record-voice-over"
+                onPress={() => navigation.navigate('Reader', { id: pooja.id, mode: 'listen' })}
+                fullWidth={false}
+                style={{ flex: 1 }}
+              />
+            </View>
+            <AppText variant="labelSm" color="onSurfaceVariant">
+              {localize(TX.listenHint, languageCode)}
+            </AppText>
+          </Card>
+        ) : null}
+
+        {regional.length ? (
+          <Card style={{ marginTop: Spacing.stackMd, gap: Spacing.stackSm }}>
+            <View style={styles.bookHead}>
+              <Icon name="public" color={colors.primary} size={22} />
+              <AppText variant="headlineMd" style={{ flex: 1, fontSize: 20 }}>
+                {localize(TX.regional, languageCode)}
+              </AppText>
+              <Pressable onPress={() => navigation.navigate('Tradition', { from: 'settings' })} hitSlop={8}>
+                <AppText variant="labelSm" color="primary">
+                  {localize(TX.change, languageCode)}
+                </AppText>
+              </Pressable>
+            </View>
+            {regional.map((r) => {
+              const mine = r.tradition === traditionId;
+              const trad = TRADITIONS.find((x) => x.id === r.tradition);
+              return (
+                <View
+                  key={r.tradition}
+                  style={[styles.regionRow, { borderColor: mine ? colors.primaryContainer : colors.surfaceContainerHigh, backgroundColor: mine ? colors.surfaceContainerLow : 'transparent' }]}
+                >
+                  <AppText variant="bodyMd" style={{ fontWeight: '700' }} color={mine ? 'primary' : 'onSurface'}>
+                    {trad ? localize(trad.label, languageCode) : r.tradition}
+                    {mine ? `  •  ${localize(TX.yours, languageCode)}` : ''}
+                  </AppText>
+                  <AppText variant="labelSm" color="sacredGreen">
+                    {localize(TX.naivedyam, languageCode)}: {localize(r.naivedyam, languageCode)}
+                  </AppText>
+                  <AppText variant="bodyMd" color="onSurfaceVariant">
+                    {localize(r.highlight, languageCode)}
+                  </AppText>
+                </View>
+              );
+            })}
+          </Card>
+        ) : null}
       </View>
 
       <View style={[styles.actions, { backgroundColor: colors.background, borderTopColor: colors.surfaceContainer }]}>
@@ -154,7 +252,7 @@ export function PoojaDetailScreen() {
               {pooja.items.map((item) => (
                 <View key={item.key} style={[styles.modalRow, { borderColor: colors.surfaceContainerHigh }]}>
                   <View style={[styles.modalIconWrap, { backgroundColor: colors.warmIvory, borderColor: colors.outlineVariant }]}>
-                    <Icon name={item.icon} color={colors.primary} size={20} />
+                    {ITEM_ART[item.key] ? <Art name={ITEM_ART[item.key]} size={34} /> : <Icon name={item.icon} color={colors.primary} size={20} />}
                   </View>
                   <AppText variant="bodyMd">{localize(item.name, languageCode)}</AppText>
                 </View>
@@ -190,6 +288,9 @@ const styles = StyleSheet.create({
     padding: Spacing.marginMobile,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
+  bookHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  bookIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  regionRow: { borderWidth: 1, borderRadius: Radius.lg, padding: 12, gap: 4 },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   modalSheet: {
     maxHeight: '75%',

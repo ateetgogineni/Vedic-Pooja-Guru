@@ -1,9 +1,11 @@
 // Sample rashi (moon-sign) guidance for the MVP prototype.
 // NOT a real personalized horoscope calculation — see the on-screen
-// disclaimer. Rashi/nakshatra names are Sanskrit terms left untranslated,
-// same convention as tithi/nakshatra in panchangam-sample.ts.
-import { seedFor } from '@/lib/panchangam-sample';
+// disclaimer. Rashi/nakshatra names are Sanskrit terms left untranslated.
 import type { Localized } from '@/lib/i18n';
+
+function seedFor(date: Date) {
+  return date.getFullYear() * 372 + date.getMonth() * 31 + date.getDate();
+}
 
 export const RASHIS = [
   'Mesha', 'Vrishabha', 'Mithuna', 'Karka', 'Simha', 'Kanya',

@@ -1,0 +1,53 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/HindGuntur-Bold.ttf",
+      "sha1": "a26833d0a5c8730fd76f36be87b94f2f85ee141a"
+    },
+    {
+      "path": "assets/fonts/HindGuntur-Medium.ttf",
+      "sha1": "2837e5dc722487c8e3748e37d62af6bfe00b2fd3"
+    },
+    {
+      "path": "assets/fonts/HindGuntur-Regular.ttf",
+      "sha1": "7c93f8021bdc6492a85e7aae79d95587eb7d50f5"
+    },
+    {
+      "path": "assets/fonts/HindGuntur-SemiBold.ttf",
+      "sha1": "0fa484b1f81e3ed92d9b2e1298cb67bac28462e4"
+    },
+    {
+      "path": "assets/fonts/NotoSerifTelugu-Bold.ttf",
+      "sha1": "0dc5d408f5503a0b399f1a7dac949e8ca1779704"
+    },
+    {
+      "path": "assets/fonts/NotoSerifTelugu-Medium.ttf",
+      "sha1": "50d5c9ef4f43ee45768614b5839fe1eca27a1bf7"
+    },
+    {
+      "path": "assets/fonts/NotoSerifTelugu-Regular.ttf",
+      "sha1": "dc08d2f9e7ec42086559d75f63a842bf465444e0"
+    },
+    {
+      "path": "assets/fonts/NotoSerifTelugu-SemiBold.ttf",
+      "sha1": "bd41d3caae6fdd198aa1062d42da019408b45ff4"
+    },
+    {
+      "path": "assets/fonts/PlayfairDisplay-Bold.ttf",
+      "sha1": "57360f49f076d7bdd7a9e1e93abf3bed7d56d726"
+    },
+    {
+      "path": "assets/fonts/PlayfairDisplay-Medium.ttf",
+      "sha1": "de85ce98fad06daf64f86d670e13fa3ecef5b515"
+    },
+    {
+      "path": "assets/fonts/PlayfairDisplay-Regular.ttf",
+      "sha1": "3e12c2cf422de852cd0af0227179901b155abf14"
+    },
+    {
+      "path": "assets/fonts/PlayfairDisplay-SemiBold.ttf",
+      "sha1": "7fa24e8796734ec17d72f1e97cfb5d427508e337"
+    }
+  ]
+}

@@ -9,4 +9,9 @@ jest.mock('react-native-tts', () => ({
   stop: jest.fn(),
   setDefaultRate: jest.fn(),
   getInitStatus: jest.fn(() => Promise.resolve()),
+  addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+  voices: jest.fn(() => Promise.resolve([])),
+  requestInstallData: jest.fn(() => Promise.resolve()),
 }));
+
+jest.mock('react-native-video', () => 'Video');

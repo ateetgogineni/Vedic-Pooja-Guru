@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-## Vedic Pooja Guru
+## Puja Guru
 
 **Version:** 1.1
 **Date:** 2026-07-24
