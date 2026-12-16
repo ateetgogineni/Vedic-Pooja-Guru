@@ -4,7 +4,9 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-nat
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { ITEM_ART, POOJA_ART } from '@/constants/art-map';
 import { Screen } from '@/components/ui/screen';
 import { TopBar } from '@/components/ui/top-bar';
 import { Radius, Spacing } from '@/constants/theme';
@@ -65,7 +67,7 @@ export function PoojaDetailScreen() {
     <Screen scroll edges={['top', 'bottom']} contentStyle={{ paddingBottom: 140 }}>
       <TopBar />
       <View style={[styles.hero, { backgroundColor: colors.softSand }]}>
-        <Icon name={pooja.icon} size={72} color={colors.primaryContainer} />
+        {POOJA_ART[pooja.id] ? <Art name={POOJA_ART[pooja.id]} size={190} /> : <Icon name={pooja.icon} size={72} color={colors.primaryContainer} />}
       </View>
 
       <View style={styles.body}>
@@ -114,7 +116,7 @@ export function PoojaDetailScreen() {
               {previewItems.map((item) => (
                 <View key={item.key} style={styles.itemPreview}>
                   <View style={[styles.itemCircle, { backgroundColor: colors.warmIvory, borderColor: colors.outlineVariant }]}>
-                    <Icon name={item.icon} color={colors.primary} size={24} />
+                    {ITEM_ART[item.key] ? <Art name={ITEM_ART[item.key]} size={44} /> : <Icon name={item.icon} color={colors.primary} size={24} />}
                   </View>
                   <AppText variant="labelSm" color="onSurfaceVariant" center numberOfLines={1}>
                     {localize(item.name, languageCode)}
@@ -250,7 +252,7 @@ export function PoojaDetailScreen() {
               {pooja.items.map((item) => (
                 <View key={item.key} style={[styles.modalRow, { borderColor: colors.surfaceContainerHigh }]}>
                   <View style={[styles.modalIconWrap, { backgroundColor: colors.warmIvory, borderColor: colors.outlineVariant }]}>
-                    <Icon name={item.icon} color={colors.primary} size={20} />
+                    {ITEM_ART[item.key] ? <Art name={ITEM_ART[item.key]} size={34} /> : <Icon name={item.icon} color={colors.primary} size={20} />}
                   </View>
                   <AppText variant="bodyMd">{localize(item.name, languageCode)}</AppText>
                 </View>

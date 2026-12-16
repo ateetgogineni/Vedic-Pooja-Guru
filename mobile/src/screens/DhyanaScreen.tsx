@@ -2,7 +2,9 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { TRACK_ART } from '@/constants/art-map';
 import { Radius, Spacing } from '@/constants/theme';
 import { DHYANA_TRACKS, type DhyanaTrack } from '@/data/dhyana';
 import { useDhyana } from '@/lib/dhyana-context';
@@ -43,7 +45,7 @@ export function DhyanaScreen() {
         {track ? (
           <Pressable onPress={() => open(track)} style={[styles.now, { backgroundColor: colors.inverseSurface }]}>
             <View style={[styles.nowIcon, { backgroundColor: track.tint }]}>
-              <Icon name={track.icon} color="#fff" size={22} />
+              {TRACK_ART[track.id] ? <Art name={TRACK_ART[track.id]} size={40} /> : <Icon name={track.icon} color="#fff" size={22} />}
             </View>
             <View style={{ flex: 1 }}>
               <AppText variant="labelSm" style={{ color: colors.inverseOnSurface, opacity: 0.8 }}>
@@ -87,7 +89,7 @@ export function DhyanaScreen() {
               style={[styles.tile, { backgroundColor: colors.surface, borderColor: track?.id === t.id ? t.tint : colors.surfaceContainerHigh }]}
             >
               <View style={[styles.tileIcon, { backgroundColor: t.tint }]}>
-                <Icon name={t.icon} color="#fff" size={20} />
+                {TRACK_ART[t.id] ? <Art name={TRACK_ART[t.id]} size={34} /> : <Icon name={t.icon} color="#fff" size={20} />}
               </View>
               <AppText variant="labelSm" color="onSurfaceVariant" numberOfLines={1}>
                 {l(t.deity)}
@@ -103,7 +105,7 @@ export function DhyanaScreen() {
         {ambient.map((t) => (
           <Pressable key={t.id} onPress={() => open(t)} style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.surfaceContainerHigh }]}>
             <View style={[styles.tileIcon, { backgroundColor: t.tint }]}>
-              <Icon name={t.icon} color="#fff" size={20} />
+              {TRACK_ART[t.id] ? <Art name={TRACK_ART[t.id]} size={34} /> : <Icon name={t.icon} color="#fff" size={20} />}
             </View>
             <AppText variant="bodyLg" style={{ flex: 1, fontWeight: '600' }}>
               {l(t.title)}

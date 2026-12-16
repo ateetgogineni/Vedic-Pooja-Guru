@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Vedic Pooja Guru</string>
+	<string>Puja Guru</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -28,14 +28,13 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -59,6 +58,18 @@
 	<array>
 		<string>MaterialIcons.ttf</string>
 		<string>MaterialCommunityIcons.ttf</string>
+		<string>NotoSerifTelugu-Regular.ttf</string>
+		<string>HindGuntur-SemiBold.ttf</string>
+		<string>PlayfairDisplay-Bold.ttf</string>
+		<string>PlayfairDisplay-SemiBold.ttf</string>
+		<string>PlayfairDisplay-Medium.ttf</string>
+		<string>HindGuntur-Bold.ttf</string>
+		<string>HindGuntur-Regular.ttf</string>
+		<string>PlayfairDisplay-Regular.ttf</string>
+		<string>HindGuntur-Medium.ttf</string>
+		<string>NotoSerifTelugu-Bold.ttf</string>
+		<string>NotoSerifTelugu-SemiBold.ttf</string>
+		<string>NotoSerifTelugu-Medium.ttf</string>
 	</array>
 </dict>
 </plist>

@@ -173,7 +173,7 @@ function DayView({ date, setDate, today }: { date: YMD; setDate: (d: YMD) => voi
       `${l(T.yama)}: ${pr(p.yama)}`,
       `${l(T.dur)}: ${p.durmuhurtam.map(pr).join(', ')}`,
       `${l(T.varjyam)}: ${p.varjyam.map(pr).join(', ') || '—'}`,
-      '— Vedic Pooja Guru',
+      '— Puja Guru',
     ].join('\n');
     Share.share({ message: text });
   };

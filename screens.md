@@ -1,4 +1,4 @@
-# Vedic Pooja Guru — Screens & Style Guide
+# Puja Guru — Screens & Style Guide
 ### (Formatted for Google Stitch screen generation)
 
 **How to use this doc:** Each screen below is a standalone section with **Purpose**, **Key UI Elements**, and **Layout Notes** — paste one section at a time into Stitch as a prompt, along with the Style Guide reference. Phase tags (⭐ MVP / P2 / P3) indicate build priority, not visual priority — all screens should follow the same style guide.
@@ -41,7 +41,7 @@
 **Purpose:** Branded first-impression screen shown briefly on app launch while resources load.
 **Key UI Elements:**
 - App logo/icon centered (lotus/diya-inspired mark)
-- Wordmark "Vedic Pooja Guru" in display serif type
+- Wordmark "Puja Guru" in display serif type
 - Subtle background gradient (warm ivory to soft saffron glow)
 - Small loading indicator (optional, minimal)
 **Layout Notes:** Full-bleed background, logo vertically and horizontally centered, no navigation chrome. Gentle fade-in animation on load.

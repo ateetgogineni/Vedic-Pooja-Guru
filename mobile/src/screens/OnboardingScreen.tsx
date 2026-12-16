@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Art } from '@/components/ui/art';
 import { Screen } from '@/components/ui/screen';
 import { Spacing } from '@/constants/theme';
 import { useTranslation } from '@/lib/i18n';
@@ -11,9 +11,9 @@ import { useAppTheme } from '@/lib/theme-context';
 import { useAppNavigation } from '@/navigation/hooks';
 
 const SLIDES = [
-  { icon: 'auto-awesome', titleKey: 'onboarding.slide1Title', bodyKey: 'onboarding.slide1Body' },
-  { icon: 'inventory-2', titleKey: 'onboarding.slide2Title', bodyKey: 'onboarding.slide2Body' },
-  { icon: 'mic', titleKey: 'onboarding.slide3Title', bodyKey: 'onboarding.slide3Body' },
+  { art: 'onboard-1-guidance', titleKey: 'onboarding.slide1Title', bodyKey: 'onboarding.slide1Body' },
+  { art: 'onboard-2-quantity', titleKey: 'onboarding.slide2Title', bodyKey: 'onboarding.slide2Body' },
+  { art: 'onboard-3-voice', titleKey: 'onboarding.slide3Title', bodyKey: 'onboarding.slide3Body' },
 ] as const;
 
 export function OnboardingScreen() {
@@ -43,9 +43,7 @@ export function OnboardingScreen() {
       </View>
 
       <View style={styles.center}>
-        <View style={[styles.iconCircle, { backgroundColor: colors.softSand, borderColor: colors.surfaceDim }]}>
-          <Icon name={slide.icon} size={56} color={colors.primaryContainer} />
-        </View>
+        <Art name={slide.art} size={260} />
         <AppText variant="headlineLgMobile" center style={{ marginTop: Spacing.stackLg }}>
           {t(slide.titleKey)}
         </AppText>

@@ -3,7 +3,9 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { POOJA_ART } from '@/constants/art-map';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Radius, Spacing } from '@/constants/theme';
 import { getSampleGuidance } from '@/data/astrology';
@@ -48,7 +50,7 @@ export function HomeScreen() {
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.surfaceContainer }]}>
         <AppText variant="mantraDisplay" color="primary">
-          Vedic Pooja Guru
+          Puja Guru
         </AppText>
         <Pressable
           onPress={() => navigation.navigate('Profile')}
@@ -185,7 +187,7 @@ export function HomeScreen() {
                 style={[styles.poojaCard, { backgroundColor: colors.softSand, borderColor: colors.outlineVariant }]}
               >
                 <View style={[styles.poojaHero, { backgroundColor: colors.surfaceContainerHighest }]}>
-                  <Icon name={p.icon} color={colors.primaryContainer} size={40} />
+                  {POOJA_ART[p.id] ? <Art name={POOJA_ART[p.id]} size={72} /> : <Icon name={p.icon} color={colors.primaryContainer} size={40} />}
                 </View>
                 <View style={{ padding: Spacing.gutter, gap: 4 }}>
                   <AppText variant="labelSm" color="sacredGreen">

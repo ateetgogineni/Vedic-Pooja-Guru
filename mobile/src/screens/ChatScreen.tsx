@@ -53,7 +53,7 @@ export function ChatScreen() {
   return (
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: colors.warmIvory }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <TopBar title="Vedic Pooja Guru" />
+        <TopBar title="Puja Guru" />
       {step ? (
         <View style={[styles.banner, { backgroundColor: colors.surfaceContainer, borderBottomColor: colors.softSand }]}>
           <Icon name="info" color={colors.primaryContainer} size={18} />

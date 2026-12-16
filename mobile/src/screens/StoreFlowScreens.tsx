@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { Art } from '@/components/ui/art';
+import { PRODUCT_ART } from '@/constants/art-map';
 import { Icon } from '@/components/ui/icon';
 import { TextField } from '@/components/ui/text-field';
 import { TopBar } from '@/components/ui/top-bar';
@@ -65,7 +67,7 @@ export function ProductScreen() {
       <TopBar title={l(T.product)} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.art, { backgroundColor: p.tint + '22' }]}>
-          <Icon name={p.icon} color={p.tint} size={88} />
+          {PRODUCT_ART[p.id] ? <Art name={PRODUCT_ART[p.id]} size={180} /> : <Icon name={p.icon} color={p.tint} size={88} />}
         </View>
         <AppText variant="headlineMd">{l(p.name)}</AppText>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
@@ -141,7 +143,7 @@ export function CartScreen() {
       <TopBar title={l(T.cart)} />
       {s.cart.length === 0 ? (
         <View style={styles.empty}>
-          <Icon name="shopping-cart" color={colors.outlineVariant} size={64} />
+          <Art name="empty-cart" size={160} />
           <AppText variant="bodyLg" color="onSurfaceVariant">
             {l(T.empty)}
           </AppText>
@@ -156,7 +158,7 @@ export function CartScreen() {
               return (
                 <View key={line.productId} style={[styles.line, { borderColor: colors.surfaceContainerHigh, backgroundColor: colors.surface }]}>
                   <View style={[styles.lineArt, { backgroundColor: p.tint + '22' }]}>
-                    <Icon name={p.icon} color={p.tint} size={22} />
+                    {PRODUCT_ART[p.id] ? <Art name={PRODUCT_ART[p.id]} size={34} /> : <Icon name={p.icon} color={p.tint} size={22} />}
                   </View>
                   <View style={{ flex: 1 }}>
                     <AppText variant="bodyMd" style={{ fontWeight: '600' }} numberOfLines={2}>
@@ -257,9 +259,12 @@ export function OrdersScreen() {
       <TopBar title={l(T.orders)} />
       <ScrollView contentContainerStyle={styles.content}>
         {orders.length === 0 ? (
-          <AppText variant="bodyLg" color="onSurfaceVariant" center style={{ marginTop: 40 }}>
-            {l(T.noOrders)}
-          </AppText>
+          <View style={{ alignItems: 'center', marginTop: 40, gap: 12 }}>
+            <Art name="empty-orders" size={160} />
+            <AppText variant="bodyLg" color="onSurfaceVariant" center>
+              {l(T.noOrders)}
+            </AppText>
+          </View>
         ) : null}
         {orders.map((o) => (
           <View key={o.id} style={[styles.box, { borderColor: colors.surfaceContainerHigh, backgroundColor: colors.surface }]}>

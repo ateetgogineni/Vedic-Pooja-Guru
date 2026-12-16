@@ -1,6 +1,6 @@
-# Vedic Pooja Guru — Mobile (bare React Native CLI)
+# Puja Guru — Mobile (bare React Native CLI)
 
-A clickable prototype of the Vedic Pooja Guru MVP, built with the **React
+A clickable prototype of the Puja Guru MVP, built with the **React
 Native CLI** (no Expo). See `../docs/PRD.md` for product scope and
 `../designs/DESIGN.md` for the design system.
 
@@ -66,11 +66,6 @@ Section 6): **Ganesh Pooja → Headcount Planning → Item Checklist**.
   not sample data. **Muhurat** (the suggested start time for a specific
   pooja, on `MuhuratScreen.tsx`) is still sample data.
 - **Google sign-in** button is present for design fidelity but not wired up.
-- **Fonts**: no Noto Sans/Serif `.ttf` files are bundled (see "Adding the
-  real Noto fonts" below) — headings currently render in each platform's
-  built-in serif font and body text in the system sans-serif, which already
-  matches DESIGN.md's "serif headline / sans body" structure.
-
 ## Setup
 
 This is a **bare React Native project** — it needs native Android/iOS
@@ -136,16 +131,21 @@ data server-side and enable real accounts:
 Until this is done, `src/lib/supabase.ts` logs a warning and the app falls
 back to on-device storage automatically — nothing crashes.
 
-### Adding the real Noto fonts (optional)
+### Fonts
 
-1. Download the `.ttf` files for Noto Sans (400, 600) and Noto Serif (500,
-   600, 700) from Google Fonts and drop them in a new `assets/fonts/`
-   folder.
-2. Add a `react-native.config.js` with `assets: ['./assets/fonts']`, then
-   run `npx react-native-asset` (links fonts into both native projects) and
-   rebuild.
-3. Update `serifFamily` / `sansFamily` in `src/constants/theme.ts` to the
-   exact PostScript names of the files you added.
+Bundled Google Fonts (SIL OFL 1.1, licences in `assets/font-licenses/`):
+
+| Use | Latin | Telugu |
+|---|---|---|
+| Headlines, mantras (serif) | Playfair Display 400/500/600/700 | Noto Serif Telugu 400/500/600/700 |
+| Body, labels, inputs (sans) | Hind Guntur 400/500/600/700 | Hind Guntur (same files) |
+
+`AppText` picks the right file per text: role + weight from the style, and
+the Telugu serif automatically when the text contains Telugu characters.
+Fonts are one file per weight, so use `AppText` (or `fontFile()` from
+`src/constants/theme.ts`) instead of setting `fontFamily` / `fontWeight` on a
+plain `Text`. To add or change a font: drop the `.ttf` files in
+`assets/fonts/`, run `npx react-native-asset`, update `fontFile()`.
 
 ## Project structure
 

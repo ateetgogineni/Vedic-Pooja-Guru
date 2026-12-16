@@ -2,7 +2,9 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import type { ArtName } from '@/constants/art';
 import { Type } from '@/constants/theme';
 import { useTranslation } from '@/lib/i18n';
 import { useAppTheme } from '@/lib/theme-context';
@@ -15,11 +17,11 @@ import { StoreScreen } from '@/screens/StoreScreen';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
-function TabIcon({ name, color, focused }: { name: string; color: ColorValue; focused: boolean }) {
+function TabIcon({ name, art, color, focused }: { name: string; art?: ArtName; color: ColorValue; focused: boolean }) {
   const { colors } = useAppTheme();
   return (
     <View style={[styles.iconWrap, focused && { backgroundColor: colors.primaryContainer }]}>
-      <Icon name={name} color={(focused ? colors.onPrimary : color) as string} size={22} />
+      {art ? <Art name={art} size={26} style={{ opacity: focused ? 1 : 0.75 }} /> : <Icon name={name} color={(focused ? colors.onPrimary : color) as string} size={22} />}
     </View>
   );
 }
@@ -50,14 +52,14 @@ export function TabNavigator() {
       <Tab.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: t('tabs.home'), tabBarIcon: ({ color, focused }) => <TabIcon name="home" color={color} focused={focused} /> }}
+        options={{ title: t('tabs.home'), tabBarIcon: ({ color, focused }) => <TabIcon name="home" art="tab-home" color={color} focused={focused} /> }}
       />
       <Tab.Screen
         name="Panchangam"
         component={PanchangamScreen}
         options={{
           title: t('tabs.panchangam'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="calendar-today" color={color} focused={focused} />,
+          tabBarIcon: ({ color, focused }) => <TabIcon name="calendar-today" art="tab-panchangam" color={color} focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -65,7 +67,7 @@ export function TabNavigator() {
         component={LibraryScreen}
         options={{
           title: t('tabs.library'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="menu-book" color={color} focused={focused} />,
+          tabBarIcon: ({ color, focused }) => <TabIcon name="menu-book" art="tab-poojas" color={color} focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -73,7 +75,7 @@ export function TabNavigator() {
         component={DhyanaScreen}
         options={{
           title: t('tabs.dhyana'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="self-improvement" color={color} focused={focused} />,
+          tabBarIcon: ({ color, focused }) => <TabIcon name="self-improvement" art="tab-dhyana" color={color} focused={focused} />,
         }}
       />
       <Tab.Screen
@@ -81,7 +83,7 @@ export function TabNavigator() {
         component={StoreScreen}
         options={{
           title: t('tabs.store'),
-          tabBarIcon: ({ color, focused }) => <TabIcon name="storefront" color={color} focused={focused} />,
+          tabBarIcon: ({ color, focused }) => <TabIcon name="storefront" art="tab-store" color={color} focused={focused} />,
         }}
       />
     </Tab.Navigator>

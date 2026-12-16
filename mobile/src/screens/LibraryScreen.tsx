@@ -4,7 +4,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { POOJA_ART } from '@/constants/art-map';
 import { TextField } from '@/components/ui/text-field';
 import { Radius, Spacing } from '@/constants/theme';
 import { localize, poojas } from '@/data/poojas';
@@ -59,7 +61,7 @@ export function LibraryScreen() {
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.surfaceContainer }]}>
         <AppText variant="mantraDisplay" color="primary">
-          Vedic Pooja Guru
+          Puja Guru
         </AppText>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
@@ -100,7 +102,7 @@ export function LibraryScreen() {
                 style={[styles.card, { backgroundColor: colors.softSand, borderColor: colors.outlineVariant }]}
               >
                 <View style={[styles.iconWrap, { backgroundColor: colors.surfaceContainerHighest }]}>
-                  <Icon name={p.icon} color={colors.primaryContainer} size={28} />
+                  {POOJA_ART[p.id] ? <Art name={POOJA_ART[p.id]} size={44} /> : <Icon name={p.icon} color={colors.primaryContainer} size={28} />}
                 </View>
                 <View style={{ flex: 1, gap: 4 }}>
                   <AppText variant="labelSm" color="sacredGreen">

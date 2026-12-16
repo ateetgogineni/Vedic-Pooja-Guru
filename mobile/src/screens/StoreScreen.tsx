@@ -3,7 +3,9 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/app-text';
+import { Art } from '@/components/ui/art';
 import { Icon } from '@/components/ui/icon';
+import { CATEGORY_ART, PRODUCT_ART } from '@/constants/art-map';
 import { Radius, Spacing } from '@/constants/theme';
 import { CATEGORIES, formatINR, PRODUCTS, type Product, type StoreCategory } from '@/data/store';
 import { useL } from '@/lib/panchangam/use-panchangam';
@@ -59,7 +61,7 @@ export function StoreScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12 }}>
           {kits.map((k) => (
             <Pressable key={k.id} onPress={() => navigation.navigate('Product', { id: k.id })} style={[styles.kit, { backgroundColor: k.tint }]}>
-              <Icon name="inventory-2" color="#fff" size={28} />
+              {PRODUCT_ART[k.id] ? <Art name={PRODUCT_ART[k.id]} size={64} /> : <Icon name="inventory-2" color="#fff" size={28} />}
               <AppText variant="bodyLg" style={{ color: '#fff', fontWeight: '700' }} numberOfLines={2}>
                 {l(k.name)}
               </AppText>
@@ -80,7 +82,11 @@ export function StoreScreen() {
               onPress={() => setCat(c.id)}
               style={[styles.chip, { borderColor: colors.outlineVariant }, cat === c.id && { backgroundColor: colors.primaryContainer, borderColor: colors.primaryContainer }]}
             >
-              <Icon name={c.icon} color={cat === c.id ? colors.onPrimary : colors.primary} size={16} />
+              {CATEGORY_ART[c.id] ? (
+                <Art name={CATEGORY_ART[c.id]} size={22} />
+              ) : (
+                <Icon name={c.icon} color={cat === c.id ? colors.onPrimary : colors.primary} size={16} />
+              )}
               <AppText variant="labelSm" style={{ color: cat === c.id ? colors.onPrimary : colors.onSurface }}>
                 {l(c.label)}
               </AppText>
@@ -104,7 +110,7 @@ function ProductTile({ p, inCart, onAdd, onOpen }: { p: Product; inCart: number;
   return (
     <Pressable onPress={onOpen} style={[styles.tile, { backgroundColor: colors.surface, borderColor: colors.surfaceContainerHigh }]}>
       <View style={[styles.tileArt, { backgroundColor: p.tint + '22' }]}>
-        <Icon name={p.icon} color={p.tint} size={36} />
+        {PRODUCT_ART[p.id] ? <Art name={PRODUCT_ART[p.id]} size={72} /> : <Icon name={p.icon} color={p.tint} size={36} />}
         {p.fresh ? (
           <View style={[styles.fresh, { backgroundColor: colors.sacredGreen }]}>
             <AppText style={{ color: '#fff', fontSize: 9, fontWeight: '700' }}>{l(STORE_T.fresh).toUpperCase()}</AppText>

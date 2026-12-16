@@ -1,4 +1,4 @@
--- Vedic Pooja Guru — MVP database schema (Supabase / Postgres)
+-- Puja Guru — MVP database schema (Supabase / Postgres)
 --
 -- WHAT THIS SETS UP
 --   1. profiles          — one row per signed-up user (auto-created on sign-up)

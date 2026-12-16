@@ -31,9 +31,9 @@ function SettingsRow({
         <Icon name={icon} color={colors.primary} size={22} />
         <AppText variant="bodyLg">{label}</AppText>
       </View>
-      <View style={styles.rowRight}>
+      <View style={[styles.rowRight, { flexShrink: 1 }]}>
         {value ? (
-          <AppText variant="bodyMd" color="onSurfaceVariant">
+          <AppText variant="bodyMd" color="onSurfaceVariant" numberOfLines={1} style={{ flexShrink: 1, textAlign: 'right' }}>
             {value}
           </AppText>
         ) : null}
